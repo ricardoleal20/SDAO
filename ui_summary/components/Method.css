@@ -1,0 +1,155 @@
+.method {
+  --orange: #ff7800;
+  --step-indent: clamp(32px, 3.25vw, 52px);
+}
+.method-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(108px, 9.1vw, 146px);
+  gap: 16px;
+}
+.method-heading > div {
+  font: 22px/1.3 var(--serif);
+  text-align: right;
+}
+.method-heading span {
+  display: block;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font: 13px/1.8 var(--mono);
+  white-space: nowrap;
+}
+.method-body {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  border-block: 1px solid var(--rule);
+}
+.method-steps {
+  border-right: 1px solid var(--rule);
+  padding-right: clamp(18px, 3vw, 48px);
+}
+.method-step + .method-step {
+  border-top: 1px solid var(--line);
+}
+.method-step button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--step-indent) 1fr auto;
+  text-align: left;
+  width: 100%;
+  min-height: clamp(76px, 6.4vw, 100px);
+  padding: 15px 0;
+  font: clamp(23px, 2.15vw, 34px)/1.12 var(--serif);
+  letter-spacing: -.028em;
+  cursor: pointer;
+}
+.method-step button span {
+  font: clamp(14px, 1.15vw, 18px)/1 var(--mono);
+  color: var(--muted);
+}
+.method-step button svg { width: 22px; margin-left: 6px; color: var(--ink); }
+.method-step button:is([aria-expanded=true], :hover),
+.method-step button[aria-expanded=true] span {
+  color: var(--blue);
+}
+.method-copy {
+  margin: -.6em 0 1.5em var(--step-indent);
+  font: clamp(16px, 1.29vw, 20px)/1.54 var(--sans);
+  letter-spacing: -.015em;
+}
+.method-copy p + p { margin-top: 1.2em; }
+.method-copy details { margin-top: 1.4em; }
+.method-copy summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--blue);
+  font: 1.1em/1.65 var(--serif);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.method-copy summary::-webkit-details-marker { display: none; }
+.method-copy summary svg { color: var(--ink); }
+.method-copy details[open] summary svg { transform: rotate(180deg); }
+.method-copy details[open] summary span:first-child,
+.method-copy details:not([open]) summary span + span {
+  display: none;
+}
+.method-equation {
+  margin-block: .7em;
+  font: italic 1.2em/1.33 var(--serif);
+}
+.method-copy details p { font-size: .9em; color: var(--muted); }
+.method-figure {
+  align-self: center;
+  margin: 0;
+  padding: clamp(18px, 2.3vw, 36px) 0 0 clamp(18px, 2.6vw, 42px);
+}
+.method-map {
+  position: relative;
+  aspect-ratio: 760 / 522;
+}
+.method-map canvas, .method-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.method-map canvas {
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+              linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  mask-composite: intersect;
+}
+.method-figure figcaption, .method-figure span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.method-figure figcaption {
+  flex-wrap: wrap;
+  gap: 10px clamp(14px, 2.4vw, 39px);
+  padding: clamp(24px, 2.8vw, 44px) 0;
+  font: clamp(16px, 1.25vw, 20px)/1.45 var(--serif);
+}
+.method-figure i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.method-figure .method-selected { box-shadow: 0 0 0 2.5px var(--ink); }
+.method-figure .method-best { background: var(--blue); }
+.method-figure .method-ring { background: transparent; border: 2px solid; }
+.method-figure .method-dash { background: transparent; border: 1px dashed; width: 17px; height: 17px; }
+@media (prefers-reduced-motion: no-preference) {
+  .method-map .in-view + svg .method-radius { animation: method-grow .68s ease-out; }
+  .method-map .in-view + svg .method-arrow { animation: method-grow .72s .12s ease-out backwards; }
+}
+@keyframes method-grow {
+  from { transform: scale(.05); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@media (max-width: 850px) {
+  .method-heading { padding-block: 26px; min-height: 0; flex-wrap: wrap; }
+  .method-heading > div { display: flex; gap: 12px; align-items: center; font-size: 17px; }
+  .method-heading span { font-size: 11px; }
+  .method-body { display: flex; flex-direction: column; }
+  .method-steps, .method-step { display: contents; }
+  .method-step + .method-step h3 { border-top: 1px solid var(--line); }
+  .method-step button { min-height: 70px; padding-block: 18px; }
+  .method-step button svg { width: 19px; }
+  .method-copy { margin: 0 0 24px; }
+  .method-copy summary { min-height: 44px; }
+  .method-copy p + p, .method-copy details { margin-top: .75em; }
+  .method-figure { width: min(100%, 535px); padding: 0; }
+  .method-body[data-open="false"] .method-figure { display: none; }
+  .method-figure figcaption { display: grid; grid-template-columns: auto auto; padding: 14px 0 24px; font-size: 15px; gap: 7px 20px; }
+  .method-figure span { gap: 7px; justify-content: flex-start; }
+  .method-figure i { width: 10px; height: 10px; }
+}

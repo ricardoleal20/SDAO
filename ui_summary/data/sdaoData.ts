@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BenchmarkFunction, RealWorldProblem, EmpiricalResultRow } from '../types';
+import type { BenchmarkFunction, RealWorldProblem, EmpiricalResultRow } from '../types.ts';
 
 export const BENCHMARK_FUNCTIONS: BenchmarkFunction[] = [
   {
@@ -128,10 +128,9 @@ export const BENCHMARK_FUNCTIONS: BenchmarkFunction[] = [
   }
 ];
 
-// Evaluate objective function in 2D (x, y) with optional noise variance
-export function evaluateFunction2D(id: string, x: number, y: number, noiseVar: number = 0): number {
+// Normalized demonstration landscapes. Observation noise is applied by the seeded run.
+export function evaluateFunction2D(id: string, x: number, y: number): number {
   let val = 0;
-  const noise = noiseVar > 0 ? (Math.random() - 0.5) * Math.sqrt(noiseVar) * 2 : 0;
 
   switch (id) {
     case 'rastrigin':
@@ -153,9 +152,7 @@ export function evaluateFunction2D(id: string, x: number, y: number, noiseVar: n
       break;
     }
     case 'schwefel': {
-      const sx = x * 100;
-      const sy = y * 100;
-      val = 418.9829 * 2 - (sx * Math.sin(Math.sqrt(Math.abs(sx))) + sy * Math.sin(Math.sqrt(Math.abs(sy))));
+      val = 418.9829 * 2 - (x * Math.sin(Math.sqrt(Math.abs(x))) + y * Math.sin(Math.sqrt(Math.abs(y))));
       val = val / 100; // normalize scale for viz
       break;
     }
@@ -176,7 +173,7 @@ export function evaluateFunction2D(id: string, x: number, y: number, noiseVar: n
       for (let k = 0; k <= 10; k++) {
         sum += Math.pow(a, k) * (Math.cos(2 * Math.PI * Math.pow(b, k) * (x + 0.5)) + Math.cos(2 * Math.PI * Math.pow(b, k) * (y + 0.5)));
       }
-      val = sum + 2;
+      val = sum + 2 * (1 - a ** 11) / (1 - a);
       break;
     }
     case 'supply-chain': {
@@ -191,7 +188,7 @@ export function evaluateFunction2D(id: string, x: number, y: number, noiseVar: n
     }
   }
 
-  return Math.max(0, val + noise);
+  return Math.max(0, val);
 }
 
 export const REAL_WORLD_PROBLEMS: RealWorldProblem[] = [

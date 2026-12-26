@@ -4,7 +4,6 @@
  */
 
 import React, { useState } from 'react';
-import { Sliders, Zap, Minimize2, TrendingDown, RefreshCw, Layers, ShieldAlert, Cpu } from 'lucide-react';
 
 export const AdaptiveMechanics: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'alpha' | 'gamma' | 'diffusion' | 'obl' | 'contraction'>('alpha');
@@ -48,38 +47,21 @@ export const AdaptiveMechanics: React.FC = () => {
   const finalD = Math.min(dRaw, Math.max(0.1, dCap)).toFixed(3);
 
   return (
-    <div className="w-full my-16">
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-stone-100 text-stone-700 text-xs font-bold tracking-widest uppercase rounded-full mb-4 border border-stone-200">
-          <Sliders size={14} className="text-nobel-gold" /> SECTION 3: CORE METHODOLOGY
-        </div>
-        <h2 className="font-serif text-4xl md:text-5xl text-stone-900 mb-4">
-          Adaptive Mechanisms & OBL Engine
-        </h2>
-        <p className="text-lg text-stone-600 font-light leading-relaxed">
-          How SDAO dynamically modulates learning rates, memory coefficients, diffusion intensity, opposition reflection, and bound contraction over the optimization horizon.
-        </p>
-      </div>
-
+    <div className="reading-content">
       {/* Tabs */}
-      <div className="flex flex-wrap justify-center gap-2 mb-8 border-b border-stone-200 pb-4">
+      <div className="reading-tabs">
         {[
-          { id: 'alpha', label: '1. Learning Rate α(k)', icon: <TrendingDown size={16} /> },
-          { id: 'gamma', label: '2. Memory Coeff γ(k)', icon: <RefreshCw size={16} /> },
-          { id: 'diffusion', label: '3. Diffusion D(k) & Cap', icon: <Layers size={16} /> },
-          { id: 'obl', label: '4. Opposition-Based Learning', icon: <Zap size={16} /> },
-          { id: 'contraction', label: '5. Periodic Bound Contraction', icon: <Minimize2 size={16} /> },
+          { id: 'alpha', label: '1. Learning Rate α(k)' },
+          { id: 'gamma', label: '2. Memory Coeff γ(k)' },
+          { id: 'diffusion', label: '3. Diffusion D(k) & Cap' },
+          { id: 'obl', label: '4. Opposition-Based Learning' },
+          { id: 'contraction', label: '5. Periodic Bound Contraction' },
         ].map(tab => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
-            className={`px-5 py-3 rounded-xl text-sm font-bold tracking-wide transition-all flex items-center gap-2.5 cursor-pointer ${
-              activeTab === tab.id
-                ? 'bg-stone-900 text-white shadow-md scale-105'
-                : 'bg-white hover:bg-stone-100 text-stone-600 border border-stone-200'
-            }`}
+            aria-pressed={activeTab === tab.id}
+            onClick={() => setActiveTab(tab.id as typeof activeTab)}
           >
-            <span className={activeTab === tab.id ? 'text-nobel-gold' : 'text-stone-400'}>{tab.icon}</span>
             {tab.label}
           </button>
         ))}
@@ -97,7 +79,7 @@ export const AdaptiveMechanics: React.FC = () => {
               </p>
               <div className="bg-[#F9F8F4] p-5 rounded-xl border border-stone-200 font-mono text-center">
                 <div className="text-xl md:text-2xl font-bold text-stone-900 mb-2">
-                  α(k) = α₀ · exp(-λk), \quad λ = ln(10) / k_max
+                  α(k) = α₀ · exp(-λk),   λ = ln(10) / k_max
                 </div>
               </div>
               <p className="text-stone-600 text-sm leading-relaxed">
@@ -109,7 +91,7 @@ export const AdaptiveMechanics: React.FC = () => {
                     <span>α₀ (Initial Learning Rate)</span>
                     <span className="text-stone-900 font-bold">{alpha0.toFixed(3)}</span>
                   </div>
-                  <input type="range" min="0.01" max="0.2" step="0.005" value={alpha0}
+                  <input type="range" min="0.01" max="0.2" step="0.005" aria-label="Initial learning rate" value={alpha0}
                     onChange={(e) => setAlpha0(Number(e.target.value))}
                     className="w-full accent-stone-900 cursor-pointer" />
                 </div>
@@ -118,7 +100,7 @@ export const AdaptiveMechanics: React.FC = () => {
                     <span>k_max (Max Iterations)</span>
                     <span className="text-stone-900 font-bold">{maxIter}</span>
                   </div>
-                  <input type="range" min="100" max="500" step="10" value={maxIter}
+                  <input type="range" min="100" max="500" step="10" aria-label="Max iterations" value={maxIter}
                     onChange={(e) => setMaxIter(Number(e.target.value))}
                     className="w-full accent-stone-900 cursor-pointer" />
                 </div>
@@ -136,12 +118,12 @@ export const AdaptiveMechanics: React.FC = () => {
                     const maxVal = alphaCurve[0].val;
                     const h = (pt.val / maxVal) * 100;
                     return (
-                      <div key={i} className="flex-1 relative group">
+                      <div key={i} className="flex-1 relative group h-full">
                         <div
                           className="w-full bg-gradient-to-t from-nobel-gold/40 to-nobel-gold rounded-t transition-all group-hover:brightness-125"
                           style={{ height: `${Math.max(2, h)}%`, position: 'absolute', bottom: 0 }}
                         />
-                        <div className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-stone-800 text-white px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition-opacity z-10 pointer-events-none">
+                        <div style={i >= 10 ? { right: 0 } : { left: 0 }} className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-stone-800 text-white px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition-opacity z-10 pointer-events-none">
                           k={pt.k}, α={pt.val}
                         </div>
                       </div>
@@ -180,7 +162,7 @@ export const AdaptiveMechanics: React.FC = () => {
                     <span>γ₀ (Base Memory Coeff)</span>
                     <span className="text-stone-900 font-bold">{gamma0.toFixed(3)}</span>
                   </div>
-                  <input type="range" min="0.1" max="1.0" step="0.01" value={gamma0}
+                  <input type="range" min="0.1" max="1.0" step="0.01" aria-label="Memory coefficient" value={gamma0}
                     onChange={(e) => setGamma0(Number(e.target.value))}
                     className="w-full accent-stone-900 cursor-pointer" />
                 </div>
@@ -189,7 +171,7 @@ export const AdaptiveMechanics: React.FC = () => {
                     <span>Average Swarm Stagnation Count (SC_avg):</span>
                     <span className="text-stone-900 font-bold">{stagnationCount}</span>
                   </div>
-                  <input type="range" min="0" max="50" step="1" value={stagnationCount}
+                  <input type="range" min="0" max="50" step="1" aria-label="Stagnation count" value={stagnationCount}
                     onChange={(e) => setStagnationCount(Number(e.target.value))}
                     className="w-full accent-stone-900 cursor-pointer" />
                 </div>
@@ -235,7 +217,7 @@ export const AdaptiveMechanics: React.FC = () => {
                     <span>D₀ (Initial Diffusion)</span>
                     <span className="text-stone-900 font-bold">{d0.toFixed(2)}</span>
                   </div>
-                  <input type="range" min="0.5" max="8.0" step="0.05" value={d0}
+                  <input type="range" min="0.5" max="8.0" step="0.05" aria-label="Initial diffusion" value={d0}
                     onChange={(e) => setD0(Number(e.target.value))}
                     className="w-full accent-stone-900 cursor-pointer" />
                 </div>
@@ -244,7 +226,7 @@ export const AdaptiveMechanics: React.FC = () => {
                     <span>ρ_global (Global Density)</span>
                     <span className="text-stone-900 font-bold">{rhoGlobal.toFixed(2)}</span>
                   </div>
-                  <input type="range" min="0" max="3.0" step="0.05" value={rhoGlobal}
+                  <input type="range" min="0" max="3.0" step="0.05" aria-label="Global density" value={rhoGlobal}
                     onChange={(e) => setRhoGlobal(Number(e.target.value))}
                     className="w-full accent-stone-900 cursor-pointer" />
                 </div>
@@ -253,7 +235,7 @@ export const AdaptiveMechanics: React.FC = () => {
                     <span>n (Dimension)</span>
                     <span className="text-stone-900 font-bold">{dim}</span>
                   </div>
-                  <input type="range" min="10" max="500" step="10" value={dim}
+                  <input type="range" min="10" max="500" step="10" aria-label="Dimensions" value={dim}
                     onChange={(e) => setDim(Number(e.target.value))}
                     className="w-full accent-stone-900 cursor-pointer" />
                 </div>
@@ -297,7 +279,7 @@ export const AdaptiveMechanics: React.FC = () => {
               <div className="bg-[#F9F8F4] p-5 rounded-xl border border-stone-200 font-mono text-center space-y-3">
                 <div className="text-xs text-stone-400 font-sans tracking-widest uppercase">Opposition Reflection</div>
                 <div className="text-lg md:text-xl font-bold text-stone-900 leading-relaxed">
-                  x̂ᵢ = (a + b) - xᵢ, \quad P(OBL) = 1 - exp(-0.075·SC)
+                  x̂ᵢ = (a + b) - xᵢ,   P(OBL) = 1 - exp(-0.075·SC)
                 </div>
               </div>
               <div className="space-y-4 pt-2">
@@ -306,7 +288,7 @@ export const AdaptiveMechanics: React.FC = () => {
                     <span>Stagnation Count (SC)</span>
                     <span className="text-stone-900 font-bold">{stagnationCount}</span>
                   </div>
-                  <input type="range" min="0" max="50" step="1" value={stagnationCount}
+                  <input type="range" min="0" max="50" step="1" aria-label="Stagnation count" value={stagnationCount}
                     onChange={(e) => setStagnationCount(Number(e.target.value))}
                     className="w-full accent-stone-900 cursor-pointer" />
                 </div>
@@ -330,12 +312,12 @@ export const AdaptiveMechanics: React.FC = () => {
                   {oblCurve.map((pt, i) => {
                     const h = pt.p;
                     return (
-                      <div key={i} className="flex-1 relative group">
+                      <div key={i} className="flex-1 relative group h-full">
                         <div
                           className="w-full bg-gradient-to-t from-emerald-500/40 to-emerald-500 rounded-t transition-all group-hover:brightness-125"
                           style={{ height: `${Math.max(2, h)}%`, position: 'absolute', bottom: 0 }}
                         />
-                        <div className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-stone-800 text-white px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition-opacity z-10 pointer-events-none">
+                        <div style={i >= 10 ? { right: 0 } : { left: 0 }} className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-stone-800 text-white px-2 py-0.5 rounded text-[10px] font-mono whitespace-nowrap transition-opacity z-10 pointer-events-none">
                           SC={pt.sc}, P={pt.p}%
                         </div>
                       </div>

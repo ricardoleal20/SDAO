@@ -1,0 +1,147 @@
+.simulator { border-block: 1px solid var(--rule); }
+.sim-head, .objective, .sim-row, .plot-tools, .playback, .segmented, .stepper, .coords, .coords span {
+  display: flex;
+  align-items: center;
+}
+.sim-head, .sim-row, .plot-tools, .stepper { justify-content: space-between; }
+.sim-head { min-height: clamp(106px, 9.1vw, 146px); }
+.objective { font: 1rem var(--sans); color: var(--muted); gap: 19px; }
+.simulator :is(select, button) { cursor: pointer; }
+.simulator button { display: inline-flex; align-items: center; justify-content: center; }
+.simulator button:disabled { cursor: default; opacity: .38; }
+.simulator button:not(.primary):enabled:hover { color: var(--blue); background: #e8edff; }
+.simulator svg { stroke-width: 1.65; }
+.select-wrap { display: inline-flex; position: relative; color: var(--ink); }
+.select-wrap select {
+  border-radius: 5px;
+  border: 1px solid var(--ink);
+  font: 22px var(--serif);
+  width: 220px;
+  padding: 9px 36px 9px 14px;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+.select-wrap svg { position: absolute; right: 12px; top: 50%; translate: 0 -50%; width: 19px; pointer-events: none; }
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) clamp(310px, 28.4vw, 450px); border-top: 1px solid var(--rule); }
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px clamp(20px, 2.5vw, 40px) 0 0;
+  min-width: 0;
+}
+.simulator .plot-tools {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: clamp(20px, 2.5vw, 40px);
+  z-index: 1;
+  pointer-events: none;
+}
+.plot-tools > * { pointer-events: auto; }
+.simulator .expand-plot, .settings-button { width: 38px; height: 38px; border-radius: 5px; }
+.simulator .expand-plot svg { width: 21px; }
+.sim-head .settings-button { display: none; }
+.segmented, .stepper { border: 1px solid var(--rule); border-radius: 6px; font: 16px var(--sans); }
+.segmented button { height: 37px; gap: 7px; flex: 1; color: var(--muted); }
+.segmented button + button { border-left: 1px solid var(--line); }
+.segmented button[aria-pressed=true] { position: relative; box-shadow: 0 0 0 1px var(--blue); border-radius: 5px; color: var(--blue); background: #edf0ff; z-index: 1; }
+.segmented svg, .stepper svg { width: 18px; }
+.plot-tools .segmented { width: 154px; background: var(--paper); }
+.simulator .surface { flex: 1; min-height: clamp(330px, 32.5vw, 506px); }
+.simulator .plot-key { min-height: 68px; }
+.playback { border-top: 1px solid var(--line); min-height: clamp(72px, 6.1vw, 98px); gap: clamp(6px, 1.1vw, 19px); }
+.playback button { min-width: 34px; height: 44px; border-radius: 5px; }
+.playback .primary { width: 48px; padding: 0; }
+.playback svg { width: 21px; }
+.playback .primary svg { width: 18px; }
+.playback .select-wrap select { font: 16px var(--sans); border-color: var(--rule); width: 76px; padding: 7px 22px 7px 10px; }
+.playback .select-wrap svg { width: 15px; right: 8px; }
+.iteration { font: 16px var(--mono); white-space: nowrap; }
+.iteration span { color: var(--muted); }
+.playback input {
+  flex: 1;
+  min-width: 42px;
+  width: 0;
+  height: 38px;
+  margin-inline: .25em;
+  appearance: none;
+  background: linear-gradient(var(--blue),var(--blue)) no-repeat left center, linear-gradient(#d0d1d7,#d0d1d7) no-repeat left center;
+  background-size: 100% 4px;
+  cursor: pointer;
+}
+.playback input::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--blue); }
+.playback input::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: var(--blue); border: 0; }
+.simulator aside { border-left: 1px solid var(--rule); padding-left: clamp(22px, 2.6vw, 42px); }
+.params { padding: 18px 0 28px; }
+.sim-row { font: clamp(16px, 1.2vw, 19px) var(--sans); }
+.sim-row + .sim-row { margin-top: clamp(14px, 1.45vw, 23px); }
+.sim-row :is(.stepper, .segmented) { width: min(55%, 185px); }
+.stepper button { width: 42px; height: 37px; }
+.stepper output { font: 16px var(--mono); }
+.best, .convergence { border-top: 1px solid var(--line); padding: clamp(19px, 1.8vw, 30px) 0; }
+.score { font: clamp(50px, 4.8vw, 73px)/1.14 var(--serif); letter-spacing: -.035em; margin: 5px 0; }
+.coords { gap: 10%; color: var(--muted); font: clamp(14px, 1.1vw, 17px) var(--mono); }
+.coords i { font: italic 1.5em var(--serif); margin-right: .48em; color: var(--ink); }
+.convergence span { font-size: 14px; color: var(--muted); }
+.convergence svg { margin-top: 15px; width: 100%; }
+.convergence text { fill: var(--muted); font: 13px var(--mono); }
+.settings { width: min(430px, 94vw); max-height: 90dvh; margin: auto; padding: 23px; background: var(--paper); color: inherit; border-radius: 9px; }
+.settings::backdrop { background: #14172875; }
+.settings h3 { font: 28px var(--serif); letter-spacing: -.04em; }
+.settings select { border: 1px solid var(--rule); border-radius: 5px; font-size: 15px; padding: 8px; width: min(60%, 185px); }
+.settings :is(dl, p) { font-size: 14px; color: var(--muted); margin-block: 20px; }
+.settings dl { display: grid; grid-template-columns: 1fr auto; gap: 7px; border-block: 1px solid var(--line); padding: 14px 0; }
+.settings dd { font-family: var(--mono); text-align: right; }
+.settings .primary { padding: 11px 18px; font-size: 17px; }
+@media (max-width: 1000px) {
+  .objective > span:first-child { display: none; }
+  .playback { gap: 7px; }
+  .stage .plot-key { font-size: 16px; gap: 20px; }
+  .simulator .surface { margin-top: 38px; min-height: 300px; }
+}
+@media (max-width: 850px) {
+  .sim-head { display: grid; grid-template-columns: 1fr auto; min-height: unset; padding-block: 24px 0; row-gap: 22px; }
+  .sim-head .settings-button { display: inline-flex; border: 1px solid var(--rule); }
+  .objective { grid-column: 1 / -1; }
+  .objective select { width: min(45vw, 200px); font-size: 19px; padding: 6px 30px 6px 11px; height: 39px; }
+  .objective svg { width: 16px; right: 9px; }
+  .lab { display: block; border-top: none; }
+  .params { display: none; }
+  .stage { padding: 0; }
+  .stage:not(.expanded) .plot-tools { justify-content: end; top: -39px; right: 0; }
+  .stage:not(.expanded) .expand-plot { display: none; }
+  .plot-tools .segmented { width: min(35vw, 148px); }
+  .plot-tools .segmented button { gap: 4px; font-size: 14px; }
+  .stage:not(.expanded) .surface { flex: none; margin: 15px max(-3vw, -18px) 0; height: min(63vw, 405px); min-height: 0; }
+  .simulator .plot-key { min-height: 50px; font-size: clamp(13px, 3.85vw, 18px); }
+  .playback { min-height: 72px; gap: clamp(3px, 1.3vw, 14px); }
+  .playback button { min-width: 29px; }
+  .playback .primary { width: 37px; height: 37px; }
+  .playback .primary svg { width: 15px; }
+  .playback svg { width: 18px; }
+  .playback .select-wrap select { width: 57px; font-size: 14px; padding: 7px 15px 7px 5px; }
+  .playback .select-wrap svg { width: 12px; right: 4px; }
+  .iteration { font-size: 13px; letter-spacing: -.04em; }
+  .simulator aside { padding: 0; border: none; }
+  .best { display: grid; grid-template-columns: 1fr auto; }
+  .coords { grid-column: 2; grid-row: 1/3; display: grid; gap: 2px; font-size: 14px; }
+  .score { font-size: clamp(36px, 11.5vw, 48px); margin: 5px 0 0; }
+  .convergence svg { max-height: 122px; margin-top: 9px; }
+}
+@media (max-width: 360px) {
+  .playback button { min-width: 25px; }
+  .iteration { font-size: 12px; }
+  .settings { padding: 16px; }
+  .segmented button { font-size: 14px; }
+}
+.stage.expanded {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  z-index: 80;
+  padding: 0 4vw;
+  overflow: auto;
+}
+.stage.expanded .surface { min-height: 150px; margin-top: 50px; }
+.stage.expanded .plot-tools { left: 4vw; right: 4vw; }

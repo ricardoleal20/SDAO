@@ -4,44 +4,27 @@
  */
 
 import React, { useState } from 'react';
-import { BookOpen, Cpu, ShieldCheck, Compass, GitBranch, Layers, CheckCircle2, ChevronRight } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 export const TheoreticalFoundations: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'fick' | 'sde' | 'density' | 'update' | 'stability'>('fick');
 
   return (
-    <div className="w-full my-16">
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-stone-100 text-stone-700 text-xs font-bold tracking-widest uppercase rounded-full mb-4 border border-stone-200">
-          <BookOpen size={14} className="text-nobel-gold" /> SECTION 2 & ALGORITHM 1
-        </div>
-        <h2 className="font-serif text-4xl md:text-5xl text-stone-900 mb-4">
-          Theoretical Foundations of SDAO
-        </h2>
-        <p className="text-lg text-stone-600 font-light leading-relaxed">
-          Grounding metaheuristic optimization in classical physics: from Fick's Second Law of Diffusion to Itô Stochastic Differential Equations and Mean-Square Contractivity.
-        </p>
-      </div>
-
+    <div className="reading-content">
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap justify-center gap-2 mb-8 border-b border-stone-200 pb-4">
+      <div className="reading-tabs">
         {[
-          { id: 'fick', label: "1. Fick's 2nd Law & Diffusion", icon: <Compass size={16} /> },
-          { id: 'sde', label: '2. Stochastic Dynamics & Fokker-Planck', icon: <GitBranch size={16} /> },
-          { id: 'density', label: '3. Density-Based Repulsion (D_FL)', icon: <Layers size={16} /> },
-          { id: 'update', label: '4. Composite SDAO Update Rule', icon: <Cpu size={16} /> },
-          { id: 'stability', label: '5. Mean-Square Stability in High-d', icon: <ShieldCheck size={16} /> },
+          { id: 'fick', label: "1. Fick's 2nd Law & Diffusion" },
+          { id: 'sde', label: '2. Stochastic Dynamics & Fokker-Planck' },
+          { id: 'density', label: '3. Density-Based Repulsion (D_FL)' },
+          { id: 'update', label: '4. Composite SDAO Update Rule' },
+          { id: 'stability', label: '5. Mean-Square Stability in High-d' },
         ].map(tab => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
-            className={`px-5 py-3 rounded-xl text-sm font-bold tracking-wide transition-all flex items-center gap-2.5 cursor-pointer ${
-              activeTab === tab.id
-                ? 'bg-stone-900 text-white shadow-md scale-105'
-                : 'bg-white hover:bg-stone-100 text-stone-600 border border-stone-200'
-            }`}
+            aria-pressed={activeTab === tab.id}
+            onClick={() => setActiveTab(tab.id as typeof activeTab)}
           >
-            <span className={activeTab === tab.id ? 'text-nobel-gold' : 'text-stone-400'}>{tab.icon}</span>
             {tab.label}
           </button>
         ))}
