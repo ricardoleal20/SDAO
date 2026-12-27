@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, Github, Menu, Play, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Check, ChevronDown, Copy, Github, Menu, Moon, Play, Sun, X } from 'lucide-react';
+import { PlotPalette, plotColors } from './plotColors';
 import { HeroSimulation } from './components/HeroSimulation';
 import { TheoreticalFoundations } from './components/TheoreticalFoundations';
 import { AdaptiveMechanics } from './components/AdaptiveMechanics';
@@ -23,7 +24,8 @@ const citation = `@article{leal2026sdao,
   doi={10.1007/s44257-025-00054-1}
 }`;
 
-function Navigation() {
+function Navigation({ dark, onThemeChange }: { dark: boolean; onThemeChange: () => void }) {
+  const themeAction = dark ? 'Switch to light mode' : 'Switch to dark mode';
   const [active, setActive] = useState('Overview');
   const [menu, setMenu] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -67,7 +69,10 @@ function Navigation() {
       <div className="utilities">
         <a href={repository} aria-label="GitHub" className="source" target="_blank" rel="noreferrer"><Github /></a>
         <a href={paper} className="read" target="_blank" rel="noreferrer" aria-label="Read paper"><BookOpen /><span>Read paper</span></a>
-        <button aria-label={menu ? 'Close menu' : 'Open menu'} ref={toggle} aria-expanded={menu}
+        <button type="button" className="theme-toggle" title={themeAction} aria-label={themeAction} onClick={onThemeChange}>
+          {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+        </button>
+        <button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} ref={toggle} aria-expanded={menu}
           aria-controls="navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       </div>
       <nav id="navigation" aria-label="Main" data-open={menu} onClick={() => setMenu(false)}>
@@ -115,6 +120,19 @@ function Attribution() {
 
 export default function App() {
   const [request, setRequest] = useState(0);
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark';
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content =
+      getComputedStyle(root).getPropertyValue('--paper').trim();
+    setDark(!dark);
+    try {
+      localStorage.setItem('rl-theme', theme);
+    } catch { /* Keep the selection for this visit if storage is unavailable. */ }
+  }
+
   useEffect(() => {
     // Preserve links from the portfolio and from the previous paper site.
     function openSection() {
@@ -128,8 +146,8 @@ export default function App() {
     return () => window.removeEventListener('hashchange', openSection);
   }, []);
 
-  return <>
-    <Navigation />
+  return <PlotPalette.Provider value={dark ? plotColors.dark : plotColors.light}>
+    <Navigation dark={dark} onThemeChange={toggleTheme} />
     <main>
       <section id="overview" className="cover">
         <div className="cover-art"><HeroSimulation /></div>
@@ -161,5 +179,5 @@ export default function App() {
       </section>
     </main>
     <Attribution />
-  </>;
+  </PlotPalette.Provider>;
 }

@@ -13,9 +13,9 @@
 .data-table th, .data-table td { padding: 13px; border-bottom: 1px solid var(--line); }
 .data-table th { font: 15px var(--sans); }
 .data-table thead th { color: var(--muted); }
-.data-table [data-focus=true] { background: #123fee0b; }
-.data-table [data-sdao=true] { color: var(--blue); background: #123fee0b; }
-.data-table tr:hover { background: #123fee0a; }
+.data-table [data-focus=true] { background: var(--highlight); }
+.data-table [data-sdao=true] { color: var(--blue); background: var(--highlight); }
+.data-table tr:hover { background: var(--highlight); }
 .paper-results article { display: grid; grid-template-columns: 1fr 1.3fr 190px; gap: 8px 24px; padding-block: 22px; align-items: start; }
 .paper-results article + article { border-top: 1px solid var(--line); }
 .paper-results h3, .ablation h3 { font: 26px/1.15 var(--serif); letter-spacing: -.025em; }

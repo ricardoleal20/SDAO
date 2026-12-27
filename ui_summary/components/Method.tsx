@@ -2,7 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { PlotPalette } from '../plotColors';
 import { ArrowRight, ChevronDown, Minus, Plus } from 'lucide-react';
 import { createRun, evaluate, neighborhood, type Frame } from '../simulation';
 import './Method.css';
@@ -19,7 +20,7 @@ const steps = [
 
 // Rastrigin is separable. Sample the two axes once, then shade the distance to
 // the nearest level curve using the local slope. Only the SVG above it animates.
-function drawContours(canvas: HTMLCanvasElement, x: number, y: number, scale: number) {
+function drawContours(canvas: HTMLCanvasElement, x: number, y: number, scale: number, [red, green, blue]: number[]) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const density = Math.min(2, Math.max(1, Math.ceil(canvas.clientWidth * devicePixelRatio / width)));
@@ -43,9 +44,9 @@ function drawContours(canvas: HTMLCanvasElement, x: number, y: number, scale: nu
       const distance = Math.abs(z - level * 1.65) / Math.max(0.001, slope);
       const major = level % 4 === 0;
       const line = Math.max(0, 1 - distance / (major ? 1.26 : 1.04));
-      image.data[index++] = 17;
-      image.data[index++] = 59;
-      image.data[index++] = 216;
+      image.data[index++] = red;
+      image.data[index++] = green;
+      image.data[index++] = blue;
       image.data[index++] = 255 * (line * (major ? 0.97 : 0.54) + 0.012 + 0.09 * z / 42);
     }
   }
@@ -94,6 +95,7 @@ function diagramData(frame: Frame) {
 type Example = ReturnType<typeof diagramData>;
 
 function Diagram({ step, example }: { step: number; example: Example }) {
+  const { contours } = useContext(PlotPalette);
   const canvas = useRef<HTMLCanvasElement>(null);
   const { particles, p, center, best, midpoint, radius, diffusion, attraction } = example;
   const nearby = step < 2;
@@ -118,13 +120,13 @@ function Diagram({ step, example }: { step: number; example: Example }) {
     const observer = new IntersectionObserver(([entry]) => {
       element.classList.toggle('in-view', entry.isIntersecting);
       if (!drawn && entry.isIntersecting) {
-        drawContours(element, originX, originY, scale);
+        drawContours(element, originX, originY, scale, contours);
         drawn = true;
       }
     }, { threshold: 0.1 });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [originX, originY, scale]);
+  }, [originX, originY, scale, contours]);
 
   return (
     // On narrow screens CSS places the diagram directly below the active heading.
@@ -133,7 +135,7 @@ function Diagram({ step, example }: { step: number; example: Example }) {
         <canvas ref={canvas} aria-hidden="true" />
         <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
           <g transform={`translate(${width / 2 - x(originX)} ${height / 2 - y(originY)})`} key={step}>
-            {nearby && <circle className="method-radius" r={radius * scale} fill="#264aff0c" stroke="#071c5a" strokeWidth={2} strokeDasharray="6 6" />}
+            {nearby && <circle className="method-radius" r={radius * scale} fill="var(--highlight)" stroke="var(--ink)" strokeWidth={2} strokeDasharray="6 6" />}
             {particles.map((q, i) => {
               if (q === p) return null;
               const neighbor = nearby && Math.hypot(q.x - p.x, q.y - p.y) < radius;

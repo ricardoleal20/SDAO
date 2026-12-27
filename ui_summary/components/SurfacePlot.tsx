@@ -2,7 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { PlotPalette, type PlotColors } from '../plotColors';
 import { evaluate, type Frame } from '../simulation';
 
 type Props = { frame: Frame; objective: string; mode: '2d' | '3d' };
@@ -57,7 +58,7 @@ function segment(ctx: Context, a: Point, b: Point) {
   ctx.lineTo(b.x, b.y);
 }
 
-function drawSurface(ctx: Context, field: Field, w: number, h: number, camera: Camera, moving: boolean) {
+function drawSurface(ctx: Context, field: Field, w: number, h: number, camera: Camera, moving: boolean, colors: PlotColors) {
   const { yaw, tilt } = camera;
   const c = Math.cos(yaw), s = Math.sin(yaw), extent = Math.abs(c) + Math.abs(s);
   const depth = tilt / extent, rise = 1 - tilt;
@@ -83,7 +84,7 @@ function drawSurface(ctx: Context, field: Field, w: number, h: number, camera: C
     segment(ctx, ground(u, -1), ground(u, 1));
     segment(ctx, ground(-1, u), ground(1, u));
   }
-  ctx.strokeStyle = '#94a1bf';
+  ctx.strokeStyle = colors.grid;
   ctx.lineWidth = compact ? .7 : .9;
   ctx.stroke();
   ctx.setLineDash([]);
@@ -95,7 +96,7 @@ function drawSurface(ctx: Context, field: Field, w: number, h: number, camera: C
     const dx = axis ? sign * c : -sign * s;
     const edge = (t: number) => axis ? ground(sign, t) : ground(t, sign);
     ctx.font = size + 'px monospace';
-    ctx.fillStyle = '#545965';
+    ctx.fillStyle = colors.tick;
     for (const { pos, label } of field.ticks) {
       const p = edge(pos);
       const half = ctx.measureText(label).width / 2 + 1;
@@ -104,7 +105,7 @@ function drawSurface(ctx: Context, field: Field, w: number, h: number, camera: C
     }
     const p = edge(axis ? -.43 : .43);
     ctx.font = 'italic ' + (compact ? 16 : 22) + 'px "Times New Roman", serif';
-    ctx.fillStyle = '#141728';
+    ctx.fillStyle = colors.axis;
     ctx.fillText(axis ? 'x₂' : 'x₁', p.x + size * dx * 2.4, p.y + size * 2.3);
   }
 
@@ -116,8 +117,7 @@ function drawSurface(ctx: Context, field: Field, w: number, h: number, camera: C
   const step = moving ? 6 : compact ? 3 : 2;
   const dx = moving ? 2 : 1;
   let previous: Point[] = [];
-  const tint = Array.from({ length: 32 }, (_, i) =>
-    'rgb(' + (253 - i * 4) + ',' + (251 - i * 3) + ',' + (248 - i * .4) + ')');
+  const tint = colors.shades;
   for (let j = 0; j <= N; j += step) {
     const row: Point[] = [];
     const v = j - N / 2;
@@ -141,13 +141,13 @@ function drawSurface(ctx: Context, field: Field, w: number, h: number, camera: C
       ctx.fill();
       ctx.beginPath();
       for (let i = 0; i <= N / dx; i += 4) segment(ctx, previous[i], row[i]);
-      ctx.strokeStyle = 'rgba(23,57,205,.32)';
+      ctx.strokeStyle = colors.crosshatch;
       ctx.lineWidth = compact ? .4 : .62;
       ctx.stroke();
     }
     ctx.beginPath();
     for (const p of row) ctx.lineTo(p.x, p.y);
-    ctx.strokeStyle = '#103edc';
+    ctx.strokeStyle = colors.mesh;
     ctx.lineWidth = compact ? .84 : 1.16;
     ctx.stroke();
     previous = row;
@@ -167,7 +167,7 @@ function drawSurface(ctx: Context, field: Field, w: number, h: number, camera: C
   };
 }
 
-function drawContours(ctx: Context, field: Field, w: number, h: number) {
+function drawContours(ctx: Context, field: Field, w: number, h: number, colors: PlotColors) {
   const side = Math.min(w - 58, h - 40);
   const left = (w - side) / 2, top = 9;
   const project = (x: number, y: number) => ({
@@ -199,15 +199,15 @@ function drawContours(ctx: Context, field: Field, w: number, h: number) {
       }
     }
   }
-  ctx.fillStyle = '#f4f5ff';
+  ctx.fillStyle = colors.plane;
   ctx.fillRect(left, top, side, side);
-  ctx.strokeStyle = '#91a7ef';
+  ctx.strokeStyle = colors.minor;
   ctx.lineWidth = .85;
   ctx.stroke(bands);
-  ctx.strokeStyle = '#083ace';
+  ctx.strokeStyle = colors.major;
   ctx.lineWidth = 1.3;
   ctx.stroke(major);
-  ctx.fillStyle = '#535863';
+  ctx.fillStyle = colors.tick;
   ctx.font = (w < 500 ? '10' : '13') + 'px monospace';
   for (const { pos, label } of field.ticks) {
     ctx.textAlign = 'right';
@@ -238,6 +238,7 @@ function prepare(canvas: HTMLCanvasElement, w: number, h: number, zoom: number) 
 }
 
 export function SurfacePlot({ frame, objective, mode }: Props) {
+  const colors = useContext(PlotPalette);
   const viewport = useRef<HTMLDivElement>(null);
   const ground = useRef<HTMLCanvasElement>(null);
   const dots = useRef<HTMLCanvasElement>(null);
@@ -263,9 +264,9 @@ export function SurfacePlot({ frame, objective, mode }: Props) {
     if (w < 60 || h < 60) return;
     const ctx = prepare(ground.current!, w, h, camera.zoom);
     project.current = mode === '3d'
-      ? drawSurface(ctx, field, w, h, camera, moving)
-      : drawContours(ctx, field, w, h);
-  }, [size, field, mode, camera, moving]);
+      ? drawSurface(ctx, field, w, h, camera, moving, colors)
+      : drawContours(ctx, field, w, h, colors);
+  }, [size, field, mode, camera, moving, colors]);
 
   useLayoutEffect(() => {
     const { w, h } = size;
@@ -301,14 +302,14 @@ export function SurfacePlot({ frame, objective, mode }: Props) {
         ctx.fillStyle = fill;
         ctx.fill();
         ctx.lineWidth = 1;
-        ctx.strokeStyle = '#fffaf5';
+        ctx.strokeStyle = colors.rim;
         ctx.stroke();
       });
       if (t < 1) raf = requestAnimationFrame(paint);
     }
     paint(start);
     return () => cancelAnimationFrame(raf);
-  }, [frame, mode, objective, field, size, camera, moving]);
+  }, [frame, mode, objective, field, size, camera, moving, colors]);
 
   function change(yaw = 0, tilt = 0, zoom = 1) {
     setCamera(old => ({

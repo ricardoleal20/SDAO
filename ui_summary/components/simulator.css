@@ -9,7 +9,7 @@
 .simulator :is(select, button) { cursor: pointer; }
 .simulator button { display: inline-flex; align-items: center; justify-content: center; }
 .simulator button:disabled { cursor: default; opacity: .38; }
-.simulator button:not(.primary):enabled:hover { color: var(--blue); background: #e8edff; }
+.simulator button:not(.primary):enabled:hover { color: var(--blue); background: var(--hover); }
 .simulator svg { stroke-width: 1.65; }
 .select-wrap { display: inline-flex; position: relative; color: var(--ink); }
 .select-wrap select {
@@ -45,7 +45,7 @@
 .segmented, .stepper { border: 1px solid var(--rule); border-radius: 6px; font: 16px var(--sans); }
 .segmented button { height: 37px; gap: 7px; flex: 1; color: var(--muted); }
 .segmented button + button { border-left: 1px solid var(--line); }
-.segmented button[aria-pressed=true] { position: relative; box-shadow: 0 0 0 1px var(--blue); border-radius: 5px; color: var(--blue); background: #edf0ff; z-index: 1; }
+.segmented button[aria-pressed=true] { position: relative; box-shadow: 0 0 0 1px var(--blue); border-radius: 5px; color: var(--blue); background: var(--selected); z-index: 1; }
 .segmented svg, .stepper svg { width: 18px; }
 .plot-tools .segmented { width: 154px; background: var(--paper); }
 .simulator .surface { flex: 1; min-height: clamp(330px, 32.5vw, 506px); }
@@ -66,7 +66,7 @@
   height: 38px;
   margin-inline: .25em;
   appearance: none;
-  background: linear-gradient(var(--blue),var(--blue)) no-repeat left center, linear-gradient(#d0d1d7,#d0d1d7) no-repeat left center;
+  background: linear-gradient(var(--blue),var(--blue)) no-repeat left center, linear-gradient(var(--track),var(--track)) no-repeat left center;
   background-size: 100% 4px;
   cursor: pointer;
 }

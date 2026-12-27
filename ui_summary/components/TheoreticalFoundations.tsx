@@ -41,7 +41,7 @@ export const TheoreticalFoundations: React.FC = () => {
               <p className="text-stone-600 text-lg leading-relaxed">
                 In physical chemical systems, Fick's Second Law governs how particles spontaneously disperse from areas of high concentration to areas of lower concentration over time.
               </p>
-              <div className="bg-[#F9F8F4] p-6 rounded-xl border border-stone-200 font-mono text-center my-6">
+              <div className="formula p-6 rounded-xl border border-stone-200 font-mono text-center my-6">
                 <div className="text-xs text-stone-400 font-sans tracking-widest uppercase mb-2">Continuous Diffusion Equation</div>
                 <div className="text-2xl md:text-3xl font-bold text-stone-900">
                   ∂C(r, t) / ∂t = D ∇²C(r, t)
@@ -100,7 +100,7 @@ export const TheoreticalFoundations: React.FC = () => {
               </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 bg-[#F9F8F4] p-8 rounded-2xl border border-stone-200">
+              <div className="lg:col-span-7 formula p-8 rounded-2xl border border-stone-200">
                 <div className="text-xs text-stone-400 font-sans tracking-widest uppercase mb-3">Itô Stochastic Differential Equation</div>
                 <div className="text-xl md:text-2xl font-mono font-bold text-stone-900 text-center leading-relaxed">
                   dxᵢ = b(xᵢ)dt + σ(xᵢ)dWₜ
@@ -140,7 +140,7 @@ export const TheoreticalFoundations: React.FC = () => {
               <p className="text-stone-600 text-lg leading-relaxed">
                 The signature innovation of SDAO: a Fickian repulsion field that pushes particles away from overcrowded clusters, preventing premature convergence in local optima basins.
               </p>
-              <div className="bg-[#F9F8F4] p-6 rounded-xl border border-stone-200 font-mono text-center my-6">
+              <div className="formula p-6 rounded-xl border border-stone-200 font-mono text-center my-6">
                 <div className="text-xs text-stone-400 font-sans tracking-widest uppercase mb-2">Density Repulsion Vector</div>
                 <div className="text-xl md:text-2xl font-bold text-stone-900">
                   gᵢ = -∇ρ(xᵢ) · D(k)
@@ -185,7 +185,7 @@ export const TheoreticalFoundations: React.FC = () => {
               <p className="text-stone-600 text-lg leading-relaxed">
                 Each iteration combines three forces: density repulsion (diversification), attraction (intensification), and stochastic noise (exploration), into a single update vector.
               </p>
-              <div className="bg-[#F9F8F4] p-6 rounded-xl border border-stone-200 font-mono text-center my-6 space-y-3">
+              <div className="formula p-6 rounded-xl border border-stone-200 font-mono text-center my-6 space-y-3">
                 <div className="text-xs text-stone-400 font-sans tracking-widest uppercase">SDAO Position Update (Eq. 11)</div>
                 <div className="text-lg md:text-xl font-bold text-stone-900 leading-relaxed">
                   xᵢᵏ⁺¹ = xᵢᵏ + δ(k)·(x_Gbest - xᵢᵏ) + γ(k)·(x_best,i - xᵢᵏ) + gᵢᵏ + √(2D)·ηᵢᵏ
@@ -206,7 +206,7 @@ export const TheoreticalFoundations: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="lg:col-span-5 bg-[#F9F8F4] p-8 rounded-2xl border border-stone-200 space-y-4">
+            <div className="lg:col-span-5 formula p-8 rounded-2xl border border-stone-200 space-y-4">
               <h4 className="font-serif text-2xl text-stone-900">Convergence Insights</h4>
               <p className="text-stone-600 text-sm leading-relaxed">
                 From a rigorous theoretical standpoint, deterministic convergence is achieved when all particles collapse into an attraction manifold defined by x_Gbest and x_best,i:
