@@ -2,7 +2,8 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import { useEffect, useRef } from 'react';
+import { useContext, useEffect, useRef } from 'react';
+import { PlotPalette } from '../plotColors';
 
 // Projected cross-sections of the cover illustration in a 1440 × 760 viewBox.
 // The quantitative benchmark surfaces are rendered separately in the simulator.
@@ -69,13 +70,13 @@ function makeMesh(left: number, lines: number) {
 
 // Bake the stippled, right-facing slopes once per size. Only the contour
 // lines and the particles need projection on each animation frame.
-function shade(mesh: Float32Array[], left: number) {
+function shade(mesh: Float32Array[], left: number, color: string) {
   const texture = document.createElement('canvas');
   texture.width = 1440 - left;
   texture.height = 760;
   const ink = texture.getContext('2d', { willReadFrequently: true });
   if (!ink) return texture;
-  ink.fillStyle = '#0735ca';
+  ink.fillStyle = color;
   let seed = 715;
   for (let i = 0; i < mesh.length - 1; i++) {
     const row = mesh[i];
@@ -113,6 +114,8 @@ function shade(mesh: Float32Array[], left: number) {
 
 export function HeroSimulation() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const colors = useContext(PlotPalette);
+  const elapsed = useRef(0);
 
   useEffect(() => {
     const element = canvas.current!;
@@ -123,7 +126,7 @@ export function HeroSimulation() {
     let left = 0,
       viewHeight = 760,
       scale = 1,
-      time = 0;
+      time = elapsed.current;
     let frame = 0,
       last = 0,
       visible = false;
@@ -145,7 +148,7 @@ export function HeroSimulation() {
       c.drawImage(shadow, left, motion * 3);
       c.lineWidth = Math.max(1, 0.58 / scale);
       c.lineJoin = 'round';
-      c.strokeStyle = '#003ada';
+      c.strokeStyle = colors.cover;
       const n = mesh.length - 1;
       mesh.forEach((row, i) => {
         const t = i / n;
@@ -246,7 +249,7 @@ export function HeroSimulation() {
       const lines = Math.round(Math.min(109, Math.max(64, scale * 115)));
       if (previousLeft !== left || mesh.length !== lines + 1) {
         mesh = makeMesh(left, lines);
-        shadow = shade(mesh, left);
+        shadow = shade(mesh, left, colors.stipple);
       }
       wake();
     });
@@ -276,6 +279,7 @@ export function HeroSimulation() {
     reducedMotion.addEventListener('change', wake);
     document.addEventListener('visibilitychange', wake);
     return () => {
+      elapsed.current = time;
       resize.disconnect();
       observer.disconnect();
       cancelAnimationFrame(frame);
@@ -286,7 +290,7 @@ export function HeroSimulation() {
       reducedMotion.removeEventListener('change', wake);
       document.removeEventListener('visibilitychange', wake);
     };
-  }, []);
+  }, [colors]);
 
   return (
     <canvas

@@ -77,7 +77,7 @@ export const AdaptiveMechanics: React.FC = () => {
               <p className="text-stone-600 leading-relaxed">
                 The step size parameter α(k) regulates the magnitude of deterministic descent toward minima in the objective function landscape. To balance initial broad exploration with fine-grained late-stage exploitation, SDAO applies an exponential decay:
               </p>
-              <div className="bg-[#F9F8F4] p-5 rounded-xl border border-stone-200 font-mono text-center">
+              <div className="formula p-5 rounded-xl border border-stone-200 font-mono text-center">
                 <div className="text-xl md:text-2xl font-bold text-stone-900 mb-2">
                   α(k) = α₀ · exp(-λk),   λ = ln(10) / k_max
                 </div>
@@ -151,7 +151,7 @@ export const AdaptiveMechanics: React.FC = () => {
               <p className="text-stone-600 leading-relaxed">
                 The memory coefficient γ(k) weights the pull toward each particle's personal best x_best,i. Unlike α(k), γ(k) <strong>increases</strong> with the swarm's stagnation count, intensifying local search when progress stalls.
               </p>
-              <div className="bg-[#F9F8F4] p-5 rounded-xl border border-stone-200 font-mono text-center">
+              <div className="formula p-5 rounded-xl border border-stone-200 font-mono text-center">
                 <div className="text-xl md:text-2xl font-bold text-stone-900 mb-2">
                   γ(k) = γ₀ · (1 + SC_avg / k_max)
                 </div>
@@ -205,7 +205,7 @@ export const AdaptiveMechanics: React.FC = () => {
               <p className="text-stone-600 leading-relaxed">
                 The diffusion coefficient controls the magnitude of stochastic noise √(2D)·η. SDAO computes a raw adapted value D_raw(k) from time-decay and density, then clamps it against a dimension-aware ceiling D_cap(k) to prevent variance explosion in high dimensions.
               </p>
-              <div className="bg-[#F9F8F4] p-5 rounded-xl border border-stone-200 font-mono text-center space-y-3">
+              <div className="formula p-5 rounded-xl border border-stone-200 font-mono text-center space-y-3">
                 <div className="text-xs text-stone-400 font-sans tracking-widest uppercase">Dimension-Aware Cap (Eq. 15)</div>
                 <div className="text-base md:text-lg font-bold text-stone-900 leading-relaxed">
                   D(k) = min( D_raw(k), c·(2α_c - L_b²) / (2n) )
@@ -276,7 +276,7 @@ export const AdaptiveMechanics: React.FC = () => {
               <p className="text-stone-600 leading-relaxed">
                 When particles stagnate in a local trap, SDAO probabilistically reflects them to the <strong>opposite</strong> side of the search space — a powerful escape mechanism that leaps across basins without gradient information.
               </p>
-              <div className="bg-[#F9F8F4] p-5 rounded-xl border border-stone-200 font-mono text-center space-y-3">
+              <div className="formula p-5 rounded-xl border border-stone-200 font-mono text-center space-y-3">
                 <div className="text-xs text-stone-400 font-sans tracking-widest uppercase">Opposition Reflection</div>
                 <div className="text-lg md:text-xl font-bold text-stone-900 leading-relaxed">
                   x̂ᵢ = (a + b) - xᵢ,   P(OBL) = 1 - exp(-0.075·SC)
@@ -345,7 +345,7 @@ export const AdaptiveMechanics: React.FC = () => {
               <p className="text-stone-600 leading-relaxed">
                 Every m iterations, SDAO contracts the search box [a, b] around the current global best, shrinking the exploration domain to intensify convergence while preserving the diffusion escape mechanism inside the reduced bounds.
               </p>
-              <div className="bg-[#F9F8F4] p-5 rounded-xl border border-stone-200 font-mono text-center space-y-2 text-sm md:text-base text-stone-900 font-bold">
+              <div className="formula p-5 rounded-xl border border-stone-200 font-mono text-center space-y-2 text-sm md:text-base text-stone-900 font-bold">
                 <div>Iter 0 (Initial): [a₀, b₀]</div>
                 <div>Iter m (1st contraction): [a₁, b₁] ⊂ [a₀, b₀]</div>
                 <div>Iter 2m: [a₂, b₂] ⊂ [a₁, b₁]</div>
